@@ -1237,6 +1237,104 @@ details.bcmore>summary:focus-visible{outline:2px solid var(--accent);outline-off
   if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}
 })();
 </script>
+<style>
+.bellbtn{all:unset;cursor:pointer;margin-left:auto;width:34px;height:34px;display:grid;place-items:center;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--muted)}
+.bellbtn svg{width:17px!important;height:17px!important;border-radius:0!important;box-shadow:none!important}
+.bellbtn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.brand .bellbtn + .themebtn{margin-left:0}
+#nsheet .nrow{display:flex;align-items:center;gap:12px;min-height:52px;border-bottom:1px solid var(--line)}
+#nsheet .nrow:last-child{border-bottom:0}
+#nsheet .nrow label{flex:1;display:flex;align-items:center;gap:12px;font-weight:600;font-size:15px;min-height:52px;cursor:pointer}
+#nsheet .nrow input[type=checkbox]{width:22px;height:22px;accent-color:var(--done);flex:none}
+#nsheet .nrow small{display:block;font-weight:400;color:var(--muted);font-size:12.5px}
+#nsheet .nrow input[type=time]{font:inherit;font-size:15px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+#nsheet .nstate{font-size:14px;color:var(--muted);margin:0 0 12px}
+#nsheet .nstate.ok{color:var(--done)}
+#nsheet .nbtns{display:grid;gap:8px;margin:0 0 16px}
+#nsheet .nbtns .btn{min-height:48px}
+</style>
+<div class="modal" id="nmodal" hidden>
+  <div class="sheet" id="nsheet" role="dialog" aria-modal="true" aria-labelledby="ntitle">
+    <h2 id="ntitle">Mitteilungen</h2>
+    <p class="nstate" id="nstate"></p>
+    <div class="nbtns">
+      <button class="btn" type="button" id="nallow">Mitteilungen erlauben</button>
+      <button class="btn ghost" type="button" id="ntest" hidden>Test-Mitteilung schicken</button>
+    </div>
+    <div class="card" style="padding:4px 14px">
+      <div class="nrow"><label><input type="checkbox" data-r="morgen"><span>Morgenstart<small>wenn noch offen</small></span></label><input type="time" data-t="morgen" aria-label="Uhrzeit Morgenstart"></div>
+      <div class="nrow"><label><input type="checkbox" data-r="katzen"><span>Katzen füttern<small>15 Min. nach jeder Fütterungszeit, wenn nicht abgehakt</small></span></label></div>
+      <div class="nrow"><label><input type="checkbox" data-r="todos"><span>To-dos für heute<small>wenn welche fällig sind</small></span></label><input type="time" data-t="todos" aria-label="Uhrzeit To-dos"></div>
+      <div class="nrow"><label><input type="checkbox" data-r="essen"><span>Eine echte Mahlzeit<small>wenn noch offen</small></span></label><input type="time" data-t="essen" aria-label="Uhrzeit Mahlzeit"></div>
+      <div class="nrow"><label><input type="checkbox" data-r="abend"><span>Abendroutine<small>wenn noch offen</small></span></label><input type="time" data-t="abend" aria-label="Uhrzeit Abendroutine"></div>
+    </div>
+    <div class="acts" style="justify-content:flex-end;margin-top:14px"><button class="btn ghost" type="button" id="nclose">Fertig</button></div>
+  </div>
+</div>
+<script>
+(function(){
+  const sb=window.ankerSB;if(!sb)return;
+  const VAPID='BGeC0gJ9tB_lA8fYmHn7qMWEYgGATERtwRk8lWbviQ9XU-q0s-0n3naLeHtJJgRVOrccnAdYLD44_wWbirA1A0w';
+  const DEF={morgen:{at:'09:30',on:true},katzen:{at:'',on:true},todos:{at:'12:00',on:false},essen:{at:'13:30',on:false},abend:{at:'23:30',on:false}};
+  const g=id=>document.getElementById(id);
+  const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+  const pushOk='serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window;
+  let rules=JSON.parse(JSON.stringify(DEF));
+  const BELL='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>';
+  const b=document.createElement('button');b.type='button';b.className='bellbtn';b.setAttribute('aria-label','Mitteilungen');b.innerHTML=BELL;
+  const tb=g('themebtn');if(tb)tb.parentNode.insertBefore(b,tb);
+  const uid=async()=>{const {data}=await sb.auth.getSession();return data.session&&data.session.user.id};
+
+  async function currentSub(){if(!pushOk)return null;const r=await navigator.serviceWorker.getRegistration();return r?await r.pushManager.getSubscription():null}
+  async function state(){
+    const s=g('nstate');s.className='nstate';g('ntest').hidden=true;g('nallow').hidden=false;
+    if(!standalone){s.textContent='Mitteilungen gehen nur, wenn du Anker über das Icon auf dem Home-Bildschirm öffnest (Teilen → Zum Home-Bildschirm).';g('nallow').hidden=true;return}
+    if(!pushOk){s.textContent='Dieses Gerät unterstützt hier keine Mitteilungen.';g('nallow').hidden=true;return}
+    if(Notification.permission==='denied'){s.textContent='Mitteilungen sind abgelehnt. Wieder einschalten: Einstellungen → Mitteilungen → Anker.';g('nallow').hidden=true;return}
+    const sub=await currentSub();
+    if(sub&&Notification.permission==='granted'){s.textContent='Mitteilungen sind auf diesem Gerät an.';s.className='nstate ok';g('nallow').hidden=true;g('ntest').hidden=false;saveSub(sub)}
+    else s.textContent='Einmal erlauben, dann erinnert Anker dich nur an das, was noch offen ist.';
+  }
+  async function saveSub(sub){const id=await uid();if(!id)return;const j=sub.toJSON();
+    await sb.from('push_subs').upsert({endpoint:j.endpoint,user_id:id,sub:j},{onConflict:'endpoint'})}
+  const key=s=>{const p='='.repeat((4-s.length%4)%4),r=atob((s+p).replace(/-/g,'+').replace(/_/g,'/'));return Uint8Array.from([...r].map(c=>c.charCodeAt(0)))};
+  g('nallow').onclick=async()=>{
+    const s=g('nstate');s.className='nstate';s.textContent='Einen Moment …';
+    try{
+      const perm=await Notification.requestPermission();
+      if(perm!=='granted'){await state();return}
+      const reg=await navigator.serviceWorker.register('sw.js');await navigator.serviceWorker.ready;
+      let sub=await reg.pushManager.getSubscription();
+      if(!sub)sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:key(VAPID)});
+      await saveSub(sub);await state();
+    }catch(e){s.textContent='Hat nicht geklappt. Anker einmal ganz schließen, neu öffnen und nochmal versuchen.'}
+  };
+  g('ntest').onclick=async()=>{
+    const s=g('nstate');s.textContent='Schicke Test …';
+    try{const {data}=await sb.auth.getSession();
+      const r=await fetch('https://kdqzaxzweimpbbtpsvbc.supabase.co/functions/v1/remind',{method:'POST',headers:{'Authorization':'Bearer '+data.session.access_token,'Content-Type':'application/json'},body:'{}'});
+      const j=await r.json().catch(()=>({}));
+      s.textContent=j.sent?'Test ist unterwegs. Er kommt auch, wenn Anker offen ist.':'Test kam nicht an. Mitteilungen einmal aus- und wieder einschalten.';
+    }catch(e){s.textContent='Test hat nicht geklappt.'}
+  };
+  function fill(){document.querySelectorAll('#nsheet [data-r]').forEach(c=>{c.checked=!!rules[c.dataset.r].on});
+    document.querySelectorAll('#nsheet [data-t]').forEach(t=>{t.value=(rules[t.dataset.t].at||'').padStart(5,'0')})}
+  async function saveRules(){const id=await uid();if(!id)return;
+    await sb.from('anker_docs').upsert({user_id:id,id:'notify',data:{rules},updated_at:new Date().toISOString()},{onConflict:'user_id,id'})}
+  document.querySelectorAll('#nsheet [data-r]').forEach(c=>c.onchange=()=>{rules[c.dataset.r].on=c.checked;saveRules()});
+  document.querySelectorAll('#nsheet [data-t]').forEach(t=>t.onchange=()=>{if(t.value){rules[t.dataset.t].at=t.value;saveRules()}});
+  async function open(){
+    g('nmodal').hidden=false;fill();state();
+    const id=await uid();if(!id)return;
+    const {data}=await sb.from('anker_docs').select('data').eq('user_id',id).eq('id','notify').maybeSingle();
+    const r=(data&&data.data&&data.data.rules)||{};Object.keys(DEF).forEach(k=>rules[k]={...DEF[k],...(r[k]||{})});fill();
+  }
+  b.onclick=open;g('nclose').onclick=()=>{g('nmodal').hidden=true};
+  g('nmodal').addEventListener('click',e=>{if(e.target===g('nmodal'))g('nmodal').hidden=true});
+  /* Abo auffrischen, falls iOS es erneuert hat */
+  if(standalone&&pushOk)addEventListener('load',async()=>{try{if(Notification.permission==='granted'){const s=await currentSub();if(s)saveSub(s)}}catch(e){}});
+})();
+</script>
 <script>
 const DEF_HABITS=[
   {id:'wz',name:'Wasser + Zähne',when:'Morgens nach dem Kaffee & vorm Schlafen',mini:'Nur Zähne putzen',short:'Wasser+Zähne'},
