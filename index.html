@@ -362,6 +362,7 @@ body:has(#v-heute:not([hidden])) header .date,body:has(#v-heute:not([hidden])) h
 .hacts{display:grid;gap:8px}
 .hacts .btn{min-height:50px;font-size:16px}
 .hacts .btn.pri{background:var(--strong);color:var(--strong-fg)}
+.hacts .btn.hint2{border-color:var(--accent);color:var(--accent)}
 .hacts .btn.on{background:var(--done-soft);border:1px solid var(--done);color:var(--ink)}
 .hacts .btn.mon{background:var(--mini-soft);border:1px solid var(--mini);color:var(--ink)}
 .hfoot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px;font-size:13px;color:var(--muted)}
@@ -1665,7 +1666,7 @@ function habitPane(h,k){
   const full=el('button','btn '+(s==='full'?'on':sun===3&&h.mini?'ghost':'pri'),s==='full'?'Geschafft ✓ · zurücknehmen':n?'Alles geschafft':'Geschafft');full.type='button';
   full.onclick=()=>{if(s==='full')setHabitDay(h,null,[]);else{setState(h,'full');closeHS()}};
   let mini=null;
-  if(h.mini&&s!=='full'){mini=el('button','btn '+(s==='mini'?'mon':sun===3?'pri':'ghost'),s==='mini'?'Mini ✓ · zurücknehmen':'Mini: '+h.mini);mini.type='button';
+  if(h.mini&&s!=='full'){mini=el('button','btn '+(s==='mini'?'mon':sun===3?'pri':sun===2&&!s?'ghost hint2':'ghost'),s==='mini'?'Mini ✓ · zurücknehmen':'Mini: '+h.mini);mini.type='button';
     mini.onclick=()=>{if(s==='mini')setState(h,null);else{setState(h,'mini');closeHS()}}}
   if(mini&&sun===3)acts.append(mini,full);else{acts.appendChild(full);if(mini)acts.appendChild(mini)}
   box.appendChild(acts);
