@@ -695,6 +695,52 @@ input.edname{width:100%;font-family:var(--display);font-weight:600;font-size:18p
 .pscr-top{display:flex;justify-content:space-between;align-items:center;margin:0 -6px}
 .pscr-top .small{min-height:44px;padding:10px 16px;font-size:14px}
 .pscr h1{font-size:clamp(26px,7vw,34px);margin:0 0 4px}
+/* Pause (90 Tage) */
+.pzc{grid-template-columns:auto minmax(0,1fr) auto}
+.pzmini{width:44px;height:44px;display:block}
+.pzmini circle{fill:none;stroke-width:5}
+.pzfig{width:min(300px,78vw);margin:4px auto 0;display:block}
+.pzfig text{font-family:var(--display);fill:var(--ink)}
+.pzfig .pzsm{font-family:var(--body);fill:var(--muted);font-size:13px}
+.pzph{display:grid;gap:6px}
+.pzph .lbl{font-size:13px;color:var(--muted)}
+.pzph h3{font-family:var(--display);font-weight:600;font-size:20px;margin:0}
+.pzph p{margin:0}
+.pzph ul{margin:2px 0 0;padding-left:18px;color:var(--muted);font-size:14px}
+.pzstats{display:grid;grid-template-columns:repeat(auto-fit,minmax(7.5em,1fr));gap:10px}
+.pzstats .stat b{font-size:22px;white-space:nowrap}
+.pzsos{all:unset;box-sizing:border-box;cursor:pointer;display:block;width:100%;text-align:center;min-height:56px;padding:16px;border-radius:16px;background:var(--strong);color:var(--strong-fg);font-weight:600;font-size:17px;-webkit-tap-highlight-color:transparent}
+.pzsos:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.pzhint{margin:-4px 0 0;font-size:13px;color:var(--muted);text-align:center}
+.pzlv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.pzlv .chip{justify-content:center;min-height:44px;box-sizing:border-box}
+.pzadd{display:flex;gap:8px;margin-top:8px}.pzadd input{flex:1;min-height:44px;font-size:16px}
+.pzlog{list-style:none;margin:8px 0 0;padding:0}
+.pzlog li{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--line);font-size:14px}
+.pzlog li:last-child{border-bottom:0}
+.pzlog .t{flex:1;min-width:0;overflow-wrap:anywhere}
+.pzlog .t small{display:block;color:var(--muted);font-size:12.5px}
+.pzlog .x{min-width:36px;min-height:40px;display:grid;place-items:center}
+.pztl{list-style:none;margin:0;padding:0}
+.pztl li{display:grid;grid-template-columns:5.2em minmax(0,1fr);gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}
+.pztl li:last-child{border-bottom:0}
+.pztl .w{font-weight:600;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+.pztl li.done .w{color:var(--done)}
+.pztl li.now{background:var(--bg);border-radius:10px;padding-inline:8px;margin-inline:-8px}
+.pztl li.now .w{color:var(--ink)}
+.pzform{display:grid;gap:10px}
+.pzform label{display:grid;gap:5px;font-size:13px;font-weight:600;color:var(--muted)}
+.pzform input{width:100%;min-height:46px;font-size:16px}
+.pzform .row2{display:flex;gap:8px;flex-wrap:wrap}.pzform .row2 .btn,.pzform .row2 .small{min-height:46px;padding:10px 16px;font-size:15px}
+.pzmsg{font-size:13px;color:var(--muted);min-height:1em;margin:0}
+.pzsrc{font-size:12.5px;color:var(--muted);margin:0}
+.pzbr{position:fixed;inset:0;z-index:29;background:var(--bg);display:grid;place-items:center;padding:24px max(16px,env(safe-area-inset-right,0px)) calc(24px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));text-align:center}
+.pzbr .in{max-width:380px;display:grid;gap:14px;justify-items:center}
+.pzbr .bt{font-family:var(--display);font-weight:800;font-size:30px}
+.pzbr .bs{color:var(--muted);margin:0}
+.pzorb{width:200px;height:200px;border-radius:50%;background:radial-gradient(circle at 40% 35%,color-mix(in srgb,var(--done) 70%,var(--surface)),color-mix(in srgb,var(--done) 18%,var(--bg)));transform:scale(.55);transition:transform 4s ease-in-out}
+@media (prefers-reduced-motion:reduce){.pzorb{transition:none}}
+.pzbr .row2{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}.pzbr .btn{min-height:48px;padding:12px 18px}
 /* Body-Check */
 .bc{display:grid;gap:14px}
 .bcdate{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
@@ -758,6 +804,7 @@ details.bcmore>summary:focus-visible{outline:2px solid var(--accent);outline-off
         <div class="sunrow" id="sunrow" role="group" aria-label="Wie viel Kraft hast du heute?"></div>
         <div class="habits" id="habits"></div>
       </section>
+      <section><div id="pzcard"></div></section>
       <section>
         <div class="h2row"><h2>Katzen füttern</h2><a class="mv" href="#katzen">Rechner öffnen</a></div>
         <div class="card" id="catcard"></div>
@@ -1093,6 +1140,18 @@ details.bcmore>summary:focus-visible{outline:2px solid var(--accent);outline-off
   <div id="plan"></div>
 </div></div>
 
+<div class="pscr" id="pzscr" hidden role="dialog" aria-modal="true" aria-labelledby="pzhead"><div class="pscr-in">
+  <div class="pscr-top"><button type="button" class="ovic" id="pzback" aria-label="Zurück zu Heute"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button></div>
+  <h1 id="pzhead">Pause</h1>
+  <div id="pzbody" style="display:grid;gap:16px"></div>
+</div></div>
+<div class="pzbr" id="pzbr" hidden role="dialog" aria-modal="true" aria-label="Atemübung"><div class="in">
+  <div class="bt" id="pzbt">Einatmen</div>
+  <div class="pzorb" id="pzorb"></div>
+  <p class="bs" id="pzbs">4 Sekunden ein, 7 halten, 8 aus</p>
+  <div class="row2"><button type="button" class="btn" id="pzbdone">Überstanden</button><button type="button" class="btn ghost" id="pzbclose">Schließen</button></div>
+</div></div>
+
 <div class="wo" id="wo" hidden role="dialog" aria-modal="true" aria-label="Training"><div class="wo-in" id="woin"></div></div>
 
 <div class="modal" id="modal" hidden>
@@ -1358,7 +1417,7 @@ const WDS=['So','Mo','Di','Mi','Do','Fr','Sa'];
 const MON_FIRST=[1,2,3,4,5,6,0];
 const CHECK='<svg viewBox="0 0 20 20"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
-let days={}, H={items:[],rooms:[],shop:[],costs:[]}, hFilter='all', mgrOpen=false, T=[], TI=[], weeks={}, CATS=null, wkOff=null, waterGoal=2, tWhen='today', importChecked=false, plan={days:{}}, books={}, courses={}, BODY=null, start=null, mode='local', db=null, uid=null, timerEnd=null, tick=null;
+let days={}, H={items:[],rooms:[],shop:[],costs:[]}, hFilter='all', mgrOpen=false, T=[], TI=[], weeks={}, CATS=null, wkOff=null, waterGoal=2, tWhen='today', importChecked=false, plan={days:{}}, books={}, courses={}, BODY=null, PZ=null, start=null, mode='local', db=null, uid=null, timerEnd=null, tick=null;
 let calMonth=null, editing=false, draft=null, editBook=null, delArmed=false;
 const $=id=>document.getElementById(id);
 const el=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e};
@@ -1388,8 +1447,8 @@ const sportActive=k=>k>=SPORT.from&&trainDays().includes(dow(k));
 const sportSt=k=>(days[k]||{}).sport||null;
 
 /* ---------- Speicher ---------- */
-function loadLocal(){try{const s=JSON.parse(localStorage.getItem('tagwerk')||'{}');days=s.days||{};H=normH(s.house);T=Array.isArray(s.todos)?s.todos:[];TI=s.todosImported||[];waterGoal=(s.settings&&s.settings.waterGoal)||2;weeks=s.weeks||{};CATS=s.cats||null;plan=s.plan||{days:{}};books=s.books||{};courses=s.courses||{};const hb=normHabits(s.habits);if(hb.length)HABITS=hb}catch(e){}}
-function saveLocal(){try{localStorage.setItem('tagwerk',JSON.stringify({days,house:H,habits:HABITS,plan,books,courses,todos:T,todosImported:TI,settings:{waterGoal},weeks,cats:CATS}))}catch(e){$('status').textContent='Auf diesem Gerät ist kein Platz mehr, bitte Cover-Fotos entfernen.'}}
+function loadLocal(){try{const s=JSON.parse(localStorage.getItem('tagwerk')||'{}');days=s.days||{};H=normH(s.house);T=Array.isArray(s.todos)?s.todos:[];TI=s.todosImported||[];waterGoal=(s.settings&&s.settings.waterGoal)||2;weeks=s.weeks||{};CATS=s.cats||null;plan=s.plan||{days:{}};books=s.books||{};courses=s.courses||{};PZ=s.pause||null;const hb=normHabits(s.habits);if(hb.length)HABITS=hb}catch(e){}}
+function saveLocal(){try{localStorage.setItem('tagwerk',JSON.stringify({days,house:H,habits:HABITS,plan,books,courses,todos:T,todosImported:TI,settings:{waterGoal},weeks,cats:CATS,pause:PZ}))}catch(e){$('status').textContent='Auf diesem Gerät ist kein Platz mehr, bitte Cover-Fotos entfernen.'}}
 const queues={};
 function write(docId,body){
   if(mode!=='db'){saveLocal();return}
@@ -1409,7 +1468,7 @@ async function init(){
   db=d;mode='db';
   const timeout=setTimeout(()=>{$('status').textContent='Verbindung dauert, Stand ist evtl. nicht aktuell.'},10000);
   db.collection('data/users/'+uid).onSnapshot(snap=>{
-    const nd={},nb={},nw={},nk={};let nwo=null,nhab=null,nc=null,nbody=null, nt=[],nti=[],nh=null,np={days:{}};
+    const nd={},nb={},nw={},nk={};let nwo=null,nhab=null,nc=null,nbody=null,npz=null, nt=[],nti=[],nh=null,np={days:{}};
     snap.docs.forEach(s=>{const v=s.data()||{};
       if(s.id.startsWith('d-'))nd[s.id.slice(2)]=v;
       else if(s.id.startsWith('b-'))nb[s.id.slice(2)]=v;
@@ -1422,9 +1481,10 @@ async function init(){
       else if(s.id==='cats')nc=v;
       else if(s.id==='wo')nwo=v;
       else if(s.id==='body')nbody=v;
+      else if(s.id==='pause')npz=v;
       else if(s.id.startsWith('w-'))nw[s.id.slice(2)]=v;
     });
-    days=nd;weeks=nw;HABITS=nhab&&nhab.length?nhab:normHabits(DEF_HABITS);if(nc&&!catFocus()&&!catDirty)CATS=JSON.parse(JSON.stringify(nc));H=nh||normH(null);T=nt;TI=nti;books=nb;courses=nk;BODY=nbody;if(!editing)plan=np;computeStart();render();
+    days=nd;weeks=nw;HABITS=nhab&&nhab.length?nhab:normHabits(DEF_HABITS);if(nc&&!catFocus()&&!catDirty)CATS=JSON.parse(JSON.stringify(nc));H=nh||normH(null);T=nt;TI=nti;books=nb;courses=nk;BODY=nbody;PZ=npz;if(!editing)plan=np;computeStart();render();
     if(!snap.metadata.fromCache&&!importChecked){importChecked=true;applyImport()}
     if(!snap.metadata.fromCache){dataReady=true;flushCapture();restoreWOdb(nwo)}
     if(!snap.metadata.fromCache){clearTimeout(timeout);$('status').textContent='Synchronisiert: Handy und PC zeigen denselben Stand.'}
@@ -1471,7 +1531,7 @@ function render(){
   const k=today(),hr=new Date().getHours();
   $('date').textContent=fmt(k);
   $('greet').textContent=hr<4?'Noch wach?':hr<11?'Guten Morgen':hr<17?'Hallo':'Guten Abend';
-  renderHeute(k);renderWkEntry(k);if(!$('v-woche').hidden)renderWeek();renderSport(k);renderHaus();renderTodos(k);renderCats();renderCatCard();renderBooks();renderCourses();
+  renderHeute(k);renderWkEntry(k);if(!$('v-woche').hidden)renderWeek();renderSport(k);renderHaus();renderTodos(k);renderCats();renderCatCard();renderBooks();renderCourses();renderPause();
 }
 
 function habitCard(h,s,on,opts){
@@ -1835,6 +1895,109 @@ function openPlanScr(){const s=$('pscr');s.hidden=false;s.scrollTop=0;document.b
 function closePlanScr(){$('pscr').hidden=true;if($('wo').hidden&&$('ovmodal').hidden)document.body.style.overflow=''}
 $('psback').onclick=closePlanScr;
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('pscr').hidden&&$('wo').hidden)closePlanScr()});
+
+/* ---------- Pause (90 Tage) ----------
+   Eintrag „pause": {start: ms, perWeek: €, runs:[{from,to}], log:[{t,lv,tr}]}.
+   Kein Zurücksetzen: ein neuer Anlauf legt nur ein neues Datum fest, frühere Zeiträume bleiben in runs gezählt. */
+const PZH=36e5,PZGOAL=2160;
+const PZ_PH=[
+ {from:0,to:24,n:'Die ersten Stunden',t:'Der Spiegel im Blut sinkt. Verlangen kommt jetzt eher aus Gewohnheit: zur üblichen Uhrzeit, an den üblichen Orten.',s:['Gewohnheits-Verlangen','leichte Unruhe am Abend']},
+ {from:24,to:72,n:'Der Entzug beginnt',t:'Erste Entzugszeichen setzen ein. Gleichzeitig beginnen die CB1-Rezeptoren im Gehirn schon ab etwa Tag 2, sich zu erholen.',s:['Gereiztheit, Nervosität','Einschlafprobleme','wenig Appetit']},
+ {from:72,to:144,n:'Der Höhepunkt',t:'Tag 3 bis 6 sind für die meisten am härtesten. Das ist der Umbau im Kopf, kein Zeichen, dass etwas schiefläuft.',s:['Stimmungstiefs, Unruhe','Schwitzen, Kopf- oder Bauchweh','schlechter Schlaf']},
+ {from:144,to:336,n:'Es wird leichter',t:'Das Körperliche klingt ab, der Appetit kommt zurück. Träume sind oft sehr lebhaft, das ist der Schlaf, der aufholt.',s:['lebhafte Träume','Verlangen in Wellen']},
+ {from:336,to:672,n:'Rezeptoren erholen sich',t:'Nach etwa vier Wochen sind die CB1-Rezeptoren meist wieder auf normalem Niveau.',s:['Schlaf wird ruhiger','mehr Energie']},
+ {from:672,to:2160,n:'Feinschliff',t:'Schlaf und Träume pendeln sich ganz ein, Konzentration und Gedächtnis werden klarer. Verlangen kommt seltener und fast nur noch über Auslöser.',s:['Auslöser: Orte, Leute, Uhrzeiten']},
+ {from:2160,to:1e9,n:'90 Tage geschafft',t:'Auch die im Körper gespeicherten Reste sind abgebaut. Alte Auslöser kennt der Kopf noch eine Weile, das ist normal.',s:[]}];
+const PZ_MS=[[0,'Start','Letzter Konsum. Ab hier zählt jede Stunde.'],[24,'Tag 1','Erste Entzugszeichen können einsetzen.'],[48,'Tag 2','Die CB1-Rezeptoren beginnen, sich zu erholen.'],[72,'Tag 3','Beginn der meist härtesten Tage.'],[144,'Tag 6','Der Höhepunkt ist meist überstanden.'],[336,'Tag 14','Die meisten körperlichen Zeichen sind weg.'],[672,'Tag 28','Rezeptoren meist wieder auf normalem Niveau.'],[720,'Tag 30','Urintest meist negativ, auch nach starkem Konsum. Selten dauert es länger.'],[1440,'Tag 60','Schlaf, Konzentration und Gedächtnis meist deutlich klarer.'],[2160,'Tag 90','Auch eine Haarprobe ist sauber. Alles abgebaut.']];
+const PZ_LV=['','leicht','mittel','stark'];
+let pzLv=2,pzRe=false,pzMsg='';
+const pzOn=()=>!!(PZ&&PZ.start);
+const pzHrs=()=>pzOn()?Math.max(0,(Date.now()-PZ.start)/PZH):0;
+const pzPhase=h=>PZ_PH.find(p=>h>=p.from&&h<p.to)||PZ_PH[0];
+const pzDayNo=h=>Math.min(90,Math.floor(h/24)+1);
+function pzTotalDays(){const past=(PZ.runs||[]).reduce((a,r)=>a+Math.max(0,(r.to-r.from)),0);return (past+Math.max(0,Date.now()-PZ.start))/864e5}
+function pzLocal(ms){const d=new Date(ms);return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())+'T'+pad(d.getHours())+':'+pad(d.getMinutes())}
+const pzWhen=ms=>new Date(ms).toLocaleString('de-DE',{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+function pzSave(next,msg){PZ=next;pzMsg=msg||'';write('pause',{...PZ});render();if(!$('pzscr').hidden)renderPzBody()}
+const pzArc=(cx,r,a0,a1)=>{const p=a=>[cx+r*Math.sin(a),cx-r*Math.cos(a)];const[x0,y0]=p(a0),[x1,y1]=p(a1);return 'M'+x0.toFixed(2)+' '+y0.toFixed(2)+'A'+r+' '+r+' 0 '+(a1-a0>Math.PI?1:0)+' 1 '+x1.toFixed(2)+' '+y1.toFixed(2)};
+function pzRingSvg(h){const C=150,R=126,SW=18,A=x=>Math.min(x,PZGOAL)/PZGOAL*2*Math.PI,g=.012;let s='';
+  PZ_PH.slice(0,6).forEach(p=>{const a0=A(p.from)+g,a1=Math.max(a0+.004,A(p.to)-g);
+    s+='<path d="'+pzArc(C,R,a0,a1)+'" stroke="var(--line)" stroke-width="'+SW+'" fill="none"/>';
+    const e=Math.min(h,p.to);if(e>p.from)s+='<path d="'+pzArc(C,R,a0,Math.max(a0+.004,Math.min(a1,A(e))))+'" stroke="var(--done)" stroke-width="'+SW+'" fill="none"/>'});
+  for(let w=1;w<13;w++){const a=A(w*168),p=r=>[C+r*Math.sin(a),C-r*Math.cos(a)];const[x0,y0]=p(R+SW/2+3),[x1,y1]=p(R+SW/2+(w%4?7:11));s+='<line x1="'+x0.toFixed(1)+'" y1="'+y0.toFixed(1)+'" x2="'+x1.toFixed(1)+'" y2="'+y1.toFixed(1)+'" stroke="var(--muted)" stroke-width="'+(w%4?1:2)+'"/>'}
+  const ma=A(h),mx=C+R*Math.sin(ma),my=C-R*Math.cos(ma);s+='<circle cx="'+mx.toFixed(1)+'" cy="'+my.toFixed(1)+'" r="11" fill="var(--bg)" stroke="var(--ink)" stroke-width="3"/>';
+  if(h>=PZGOAL)s+='<text x="150" y="150" text-anchor="middle" font-size="40" font-weight="800">90 Tage</text><text class="pzsm" x="150" y="180" text-anchor="middle">geschafft</text>';
+  else s+='<text x="150" y="146" text-anchor="middle" font-size="52" font-weight="800">Tag '+pzDayNo(h)+'</text><text class="pzsm" x="150" y="174" text-anchor="middle">von 90</text><text class="pzsm" x="150" y="196" text-anchor="middle">Stunde '+Math.floor(h)+'</text>';
+  return '<svg class="pzfig" viewBox="-8 -8 316 316" role="img" aria-label="Pause: Tag '+pzDayNo(h)+' von 90">'+s+'</svg>'}
+function renderPauseCard(){const box=$('pzcard');if(!box)return;box.innerHTML='';
+  const b=el('button','pcomp pzc');b.type='button';const t=el('div');
+  const ring=el('span');
+  if(!pzOn()){ring.innerHTML='<svg class="pzmini" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="18" stroke="var(--line)"/></svg>';t.append(el('div','pt','Pause'),el('div','ps','Antippen, um zu starten'))}
+  else{const h=pzHrs(),c=2*Math.PI*18,f=Math.min(1,h/PZGOAL);
+    ring.innerHTML='<svg class="pzmini" viewBox="0 0 44 44" aria-hidden="true" style="transform:rotate(-90deg)"><circle cx="22" cy="22" r="18" stroke="var(--line)"/><circle cx="22" cy="22" r="18" stroke="var(--done)" stroke-dasharray="'+c.toFixed(2)+'" stroke-dashoffset="'+(c*(1-Math.max(f,.012))).toFixed(2)+'"/></svg>';
+    t.append(el('div','pt',h>=PZGOAL?'Pause · 90 Tage geschafft':'Pause · Tag '+pzDayNo(h)+' von 90'),el('div','ps',pzPhase(h).n))}
+  b.append(ring,t);b.insertAdjacentHTML('beforeend',CHEV_R);b.setAttribute('aria-label','Pause öffnen');b.onclick=openPz;box.appendChild(b)}
+function renderPause(){renderPauseCard();const s=$('pzscr');if(s&&!s.hidden){const a=document.activeElement;if(!(a&&s.contains(a)&&/INPUT|TEXTAREA/.test(a.tagName)))renderPzBody()}}
+function openPz(){const s=$('pzscr');s.hidden=false;s.scrollTop=0;document.body.style.overflow='hidden';pzRe=false;pzMsg='';renderPzBody()}
+function closePz(){$('pzscr').hidden=true;if($('wo').hidden&&$('ovmodal').hidden&&$('pscr').hidden)document.body.style.overflow=''}
+$('pzback').onclick=closePz;
+addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!$('pzbr').hidden)pzBrClose();else if(!$('pzscr').hidden)closePz()});
+function pzField(lbl,id,type,val,extra){const l=el('label');l.textContent=lbl;const i=el('input');i.id=id;i.type=type;if(val!=null)i.value=val;Object.assign(i,extra||{});l.appendChild(i);return l}
+function renderPzBody(){const box=$('pzbody');box.innerHTML='';
+  if(!pzOn()){
+    box.appendChild(el('p','edintro','Zählt die Zeit seit dem letzten Konsum und zeigt, was im Körper gerade passiert. 90 Tage, dann ist alles abgebaut.'));
+    const f=el('form','card pzform');
+    f.append(pzField('Letzter Konsum','pz-start','datetime-local',pzLocal(Date.now()),{max:pzLocal(Date.now())}),pzField('Ausgegeben pro Woche in € (freiwillig)','pz-week','number','',{min:0,step:5,inputMode:'decimal',placeholder:'z. B. 40'}));
+    const r=el('div','row2'),go=el('button','btn','Starten');go.type='submit';r.appendChild(go);f.appendChild(r);const m=el('p','pzmsg',pzMsg);f.appendChild(m);
+    f.onsubmit=e=>{e.preventDefault();const v=new Date($('pz-start').value).getTime();if(!v||v>Date.now()+6e4){m.textContent='Bitte einen Zeitpunkt wählen, der nicht in der Zukunft liegt.';return}
+      kbClose();pzSave({start:v,perWeek:Math.max(0,+$('pz-week').value||0),runs:(PZ&&PZ.runs)||[],log:(PZ&&PZ.log)||[]})};
+    box.appendChild(f);return}
+  const h=pzHrs(),ph=pzPhase(h);
+  const fig=el('div');fig.innerHTML=pzRingSvg(h);box.appendChild(fig);
+  const pc=el('div','card pzph');pc.appendChild(el('div','lbl',ph.to<1e9?'Jetzt gerade · noch '+(ph.to-h<48?'ca. '+Math.max(1,Math.ceil(ph.to-h))+' Std':'ca. '+Math.round((ph.to-h)/24)+' Tage'):'Jetzt gerade'));
+  pc.append(el('h3','',ph.n),el('p','',ph.t));if(ph.s.length){const ul=el('ul');ph.s.forEach(x=>ul.appendChild(el('li','',x)));pc.appendChild(ul)}box.appendChild(pc);
+  const st=el('div','pzstats');const stat=(v,l)=>{const d=el('div','stat');d.append(el('b','',v),el('span','',l));st.appendChild(d)};
+  const log=PZ.log||[];stat(String(log.length),log.length===1?'Verlangen überstanden':'× Verlangen überstanden');
+  if(PZ.perWeek>0)stat(Math.round(PZ.perWeek/7*h/24).toLocaleString('de-DE')+' €','gespart');
+  if((PZ.runs||[]).length){const td=pzTotalDays();stat((td<10?td.toFixed(1).replace('.',','):String(Math.floor(td))),'Tage ohne, alle Anläufe')}
+  box.appendChild(st);
+  const sos=el('button','pzsos','Verlangen? 2 Minuten atmen');sos.type='button';sos.onclick=pzBrOpen;box.appendChild(sos);
+  box.appendChild(el('p','pzhint','Ein Verlangen dauert meist 15 bis 30 Minuten. Es geht vorbei, auch wenn du nichts tust.'));
+  const lc=el('div','card');lc.appendChild(el('h2','','Verlangen notieren'));
+  const lv=el('div','pzlv');[1,2,3].forEach(n=>{const c=el('button','chip',PZ_LV[n]);c.type='button';c.setAttribute('aria-pressed',pzLv===n);c.onclick=()=>{pzLv=n;lv.querySelectorAll('.chip').forEach((x,i)=>x.setAttribute('aria-pressed',i+1===n))};lv.appendChild(c)});lc.appendChild(lv);
+  const af=el('form','pzadd');const ai=el('input');ai.type='text';ai.id='pz-tr';ai.maxLength=60;ai.autocomplete='off';ai.placeholder='Auslöser (freiwillig), z. B. abends allein';ai.setAttribute('aria-label','Auslöser');
+  const ab=el('button','btn plus','+');ab.type='submit';ab.setAttribute('aria-label','Verlangen eintragen');af.append(ai,ab);
+  af.onsubmit=e=>{e.preventDefault();kbClose();pzSave({...PZ,log:[{t:Date.now(),lv:pzLv,tr:ai.value.trim().slice(0,60)},...log].slice(0,300)})};lc.appendChild(af);
+  if(log.length){const ul=el('ul','pzlog');log.slice(0,8).forEach(x=>{const li=el('li'),t=el('div','t');t.append(PZ_LV[x.lv]||'');if(x.tr)t.append(' · '+x.tr);t.appendChild(el('small','',pzWhen(x.t)));
+      const d=el('button','x','×');d.type='button';d.setAttribute('aria-label','Eintrag löschen');d.onclick=()=>pzSave({...PZ,log:log.filter(y=>y!==x)});li.append(t,d);ul.appendChild(li)});lc.appendChild(ul)}
+  else lc.appendChild(el('p','empty','Noch nichts notiert. Mit der Zeit siehst du, wann es meistens kommt.'));
+  box.appendChild(lc);
+  const tc=el('div','card');tc.appendChild(el('h2','','Was im Körper passiert'));const tl=el('ul','pztl');
+  PZ_MS.forEach((m,i)=>{const nx=PZ_MS[i+1]?PZ_MS[i+1][0]:1e9,cls=h>=nx?'done':h>=m[0]?'now':'';const li=el('li',cls);li.append(el('span','w',(cls==='done'?'✓ ':'')+m[1]),el('span','',m[2]));tl.appendChild(li)});
+  tc.appendChild(tl);box.appendChild(tc);
+  const sc=el('div','card');sc.appendChild(el('h2','',pzRe?'Neuer Anlauf':'Datum und Geld'));const f=el('form','pzform');
+  if(pzRe){f.appendChild(el('p','edintro','Ab wann zählt es neu? Die bisherigen Tage ohne bleiben gezählt.'));
+    f.appendChild(pzField('Letzter Konsum','pz-re','datetime-local',pzLocal(Date.now()),{max:pzLocal(Date.now())}));
+    const r=el('div','row2'),ok=el('button','btn','Speichern'),no=el('button','btn ghost','Abbrechen');ok.type='submit';no.type='button';no.onclick=()=>{pzRe=false;renderPzBody()};r.append(ok,no);f.appendChild(r);
+    f.onsubmit=e=>{e.preventDefault();const v=new Date($('pz-re').value).getTime();if(!v||v>Date.now()+6e4||v<PZ.start){$('pzm').textContent='Bitte einen Zeitpunkt zwischen dem bisherigen Start und jetzt wählen.';return}
+      kbClose();pzRe=false;pzSave({...PZ,start:v,runs:[...(PZ.runs||[]),{from:PZ.start,to:v}]},'Gespeichert. Jeder Anlauf zählt.')}}
+  else{f.append(pzField('Letzter Konsum (zum Korrigieren)','pz-start','datetime-local',pzLocal(PZ.start),{max:pzLocal(Date.now())}),pzField('Ausgegeben pro Woche in €','pz-week','number',PZ.perWeek||'',{min:0,step:5,inputMode:'decimal'}));
+    const r=el('div','row2'),ok=el('button','btn','Speichern'),re=el('button','small','Neuer Anlauf');ok.type='submit';re.type='button';re.onclick=()=>{pzRe=true;pzMsg='';renderPzBody()};r.append(ok,re);f.appendChild(r);
+    f.onsubmit=e=>{e.preventDefault();const v=new Date($('pz-start').value).getTime();if(!v||v>Date.now()+6e4){$('pzm').textContent='Bitte einen Zeitpunkt wählen, der nicht in der Zukunft liegt.';return}
+      kbClose();pzSave({...PZ,start:v,perWeek:Math.max(0,+$('pz-week').value||0)},'Gespeichert.')}}
+  const m=el('p','pzmsg',pzMsg);m.id='pzm';f.appendChild(m);sc.appendChild(f);box.appendChild(sc);
+  box.appendChild(el('p','pzsrc','Grundlage: Studien zum Cannabis-Entzug (u. a. Budney u. a., Hirvonen u. a. 2012, D’Souza u. a. 2016). Die Zeiten sind Durchschnittswerte, jeder Verlauf ist anders. Kostenlose Hilfe: quit-the-shit.net.'));
+}
+let pzBt=null;
+function pzBrOpen(){const o=$('pzbr');o.hidden=false;const orb=$('pzorb');orb.style.transitionDuration='0s';orb.style.transform='scale(.55)';$('pzbdone').textContent='Überstanden';
+  const seq=[['Einatmen',4,1],['Halten',7,1],['Ausatmen',8,.55]];let i=0,cyc=0;
+  const step=()=>{if(o.hidden)return;const[t,s,sc]=seq[i];$('pzbt').textContent=t;orb.style.transitionDuration=s+'s';orb.style.transform='scale('+sc+')';$('pzbs').textContent='Runde '+(cyc+1)+' von 4 · '+s+' Sekunden';
+    pzBt=setTimeout(()=>{i=(i+1)%3;if(!i)cyc++;if(cyc<4)step();else{$('pzbt').textContent='Gut gemacht';$('pzbs').textContent='Das Verlangen ist schon schwächer als vorhin. Trink ein Glas Wasser.'}},s*1000)};
+  clearTimeout(pzBt);pzBt=setTimeout(step,80);$('pzbdone').focus()}
+function pzBrClose(){$('pzbr').hidden=true;clearTimeout(pzBt)}
+$('pzbclose').onclick=pzBrClose;
+$('pzbdone').onclick=()=>{pzBrClose();if(pzOn())pzSave({...PZ,log:[{t:Date.now(),lv:2,tr:'mit Atemübung'},...(PZ.log||[])].slice(0,300)})};
+setInterval(renderPause,60000);
 
 /* Body-Check (Messung im Studio). Daten im Dokument „body": {checks:[{date, weight, muscleMass, bodyFatPct, visceralFat, segMuscle:{trunk,armR,armL,legR,legL}, …}]}. Claude trägt neue Checks ein. */
 let bcIdx=null,bcView='m';
