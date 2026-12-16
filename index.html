@@ -2024,8 +2024,10 @@ let pzLv=2,pzRe=false,pzMsg='';
 const pzOn=()=>!!(PZ&&PZ.start);
 const pzHrs=()=>pzOn()?Math.max(0,(Date.now()-PZ.start)/PZH):0;
 const pzPhase=h=>PZ_PH.find(p=>h>=p.from&&h<p.to)||PZ_PH[0];
-const pzDays=h=>Math.min(90,Math.floor(h/24));
-const pzDayTxt=h=>h<24?Math.floor(h)+' Std':pzDays(h)+(pzDays(h)===1?' Tag':' Tage');
+/* Tag nach Kalender, Wechsel um 4 Uhr wie überall in Anker. Ring, Phasen und Zeitleiste laufen weiter nach echten Stunden. */
+const pzDays=()=>pzOn()?Math.max(0,Math.min(90,Math.round((dateOf(keyOf(new Date()))-dateOf(keyOf(new Date(PZ.start))))/864e5))):0;
+const pzDayTxt=h=>pzDays()<1?Math.floor(h)+' Std':'Tag '+pzDays();
+const pzOf=()=>pzDays()<1?' von 90 Tagen':' von 90';
 function pzTotalDays(){const past=(PZ.runs||[]).reduce((a,r)=>a+Math.max(0,(r.to-r.from)),0);return (past+Math.max(0,Date.now()-PZ.start))/864e5}
 function pzLocal(ms){const d=new Date(ms);return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())+'T'+pad(d.getHours())+':'+pad(d.getMinutes())}
 const pzWhen=ms=>new Date(ms).toLocaleString('de-DE',{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
@@ -2038,15 +2040,15 @@ function pzRingSvg(h){const C=150,R=126,SW=18,A=x=>Math.min(x,PZGOAL)/PZGOAL*2*M
   for(let w=1;w<13;w++){const a=A(w*168),p=r=>[C+r*Math.sin(a),C-r*Math.cos(a)];const[x0,y0]=p(R+SW/2+3),[x1,y1]=p(R+SW/2+(w%4?7:11));s+='<line x1="'+x0.toFixed(1)+'" y1="'+y0.toFixed(1)+'" x2="'+x1.toFixed(1)+'" y2="'+y1.toFixed(1)+'" stroke="var(--muted)" stroke-width="'+(w%4?1:2)+'"/>'}
   const ma=A(h),mx=C+R*Math.sin(ma),my=C-R*Math.cos(ma);s+='<circle cx="'+mx.toFixed(1)+'" cy="'+my.toFixed(1)+'" r="11" fill="var(--bg)" stroke="var(--ink)" stroke-width="3"/>';
   if(h>=PZGOAL)s+='<text x="150" y="150" text-anchor="middle" font-size="40" font-weight="800">90 Tage</text><text class="pzsm" x="150" y="180" text-anchor="middle">geschafft</text>';
-  else s+='<text x="150" y="146" text-anchor="middle" font-size="48" font-weight="800">'+pzDayTxt(h)+'</text><text class="pzsm" x="150" y="174" text-anchor="middle">von 90 Tagen</text><text class="pzsm" x="150" y="196" text-anchor="middle">Stunde '+Math.floor(h)+'</text>';
-  return '<svg class="pzfig" viewBox="-8 -8 316 316" role="img" aria-label="Pause: '+pzDayTxt(h)+' von 90 Tagen">'+s+'</svg>'}
+  else s+='<text x="150" y="146" text-anchor="middle" font-size="48" font-weight="800">'+pzDayTxt(h)+'</text><text class="pzsm" x="150" y="174" text-anchor="middle">'+pzOf().trim()+'</text><text class="pzsm" x="150" y="196" text-anchor="middle">Stunde '+Math.floor(h)+'</text>';
+  return '<svg class="pzfig" viewBox="-8 -8 316 316" role="img" aria-label="Pause: '+pzDayTxt(h)+pzOf()+'">'+s+'</svg>'}
 function renderPauseCard(){const box=$('pzcard');if(!box)return;box.innerHTML='';
   const b=el('button','hmini');b.type='button';const t=el('span');
   const ring=document.createElement('template');
   if(!pzOn()){ring.innerHTML='<svg class="pzmini" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="18" stroke="var(--line)"/></svg>';t.append('Pause',el('small','','Starten'))}
   else{const h=pzHrs(),c=2*Math.PI*18,f=Math.min(1,h/PZGOAL);
     ring.innerHTML='<svg class="pzmini" viewBox="0 0 44 44" aria-hidden="true" style="transform:rotate(-90deg)"><circle cx="22" cy="22" r="18" stroke="var(--line)"/><circle cx="22" cy="22" r="18" stroke="var(--done)" stroke-dasharray="'+c.toFixed(2)+'" stroke-dashoffset="'+(c*(1-Math.max(f,.012))).toFixed(2)+'"/></svg>';
-    t.append('Pause',el('small','',h>=PZGOAL?'90 Tage geschafft':pzDayTxt(h).replace(/ Tage?$/,'')+' von 90 Tagen'))}
+    t.append('Pause',el('small','',h>=PZGOAL?'90 Tage geschafft':pzDayTxt(h)+pzOf()))}
   b.append(ring.content,t);b.setAttribute('aria-label','Pause öffnen');b.onclick=openPz;box.appendChild(b)}
 function renderPause(){renderPauseCard();const s=$('pzscr');if(s&&!s.hidden){const a=document.activeElement;if(!(a&&s.contains(a)&&/INPUT|TEXTAREA/.test(a.tagName)))renderPzBody()}}
 function openPz(){const s=$('pzscr');s.hidden=false;s.scrollTop=0;document.body.style.overflow='hidden';pzRe=false;pzMsg='';renderPzBody()}
